@@ -1,6 +1,10 @@
 import axios from "axios";
 
-export const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+const BACKEND_URL = process.env.NODE_ENV === "production"
+  ? ""
+  : (process.env.REACT_APP_BACKEND_URL || "").replace(/\/$/, "");
+
+export const API = `${BACKEND_URL}/api`;
 
 export async function joinWaitlist(email, source = "landing") {
   const { data } = await axios.post(`${API}/waitlist`, { email, source });

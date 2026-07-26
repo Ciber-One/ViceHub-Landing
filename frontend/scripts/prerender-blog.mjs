@@ -12,8 +12,7 @@ const BUILD_DIR = path.join(FRONTEND_DIR, "build");
 const SITE_URL = (process.env.PUBLIC_SITE_URL || process.env.REACT_APP_SITE_URL || "https://www.vicehub.live").replace(/\/+$/, "");
 const BACKEND_URL = (
   process.env.SEO_BACKEND_URL
-  || process.env.REACT_APP_BACKEND_URL
-  || "https://vicehub-landing-production.up.railway.app"
+  || "https://gvgumpohlepahnsobnjz.supabase.co/functions/v1/vicehub-api"
 ).replace(/\/+$/, "");
 const API_URL = `${BACKEND_URL}/api`;
 const DEFAULT_IMAGE = `${SITE_URL}/vicehub.png`;

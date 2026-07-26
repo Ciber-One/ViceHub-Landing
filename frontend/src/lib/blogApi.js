@@ -1,8 +1,10 @@
 import axios from "axios";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL?.replace(/\/$/, "");
+const BACKEND_URL = process.env.NODE_ENV === "production"
+  ? ""
+  : (process.env.REACT_APP_BACKEND_URL || "").replace(/\/$/, "");
 
-export const API = BACKEND_URL ? `${BACKEND_URL}/api` : "/api";
+export const API = `${BACKEND_URL}/api`;
 export const TOKEN_KEY = "vh_admin_token";
 
 export const imageUrl = (path) => {

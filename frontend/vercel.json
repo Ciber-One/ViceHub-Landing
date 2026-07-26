@@ -4,7 +4,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://vicehub-landing-production.up.railway.app/api/:path*"
+      "destination": "https://gvgumpohlepahnsobnjz.supabase.co/functions/v1/vicehub-api/:path*"
     },
     {
       "source": "/admin",

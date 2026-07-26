@@ -1,0 +1,4 @@
+project_id = "gvgumpohlepahnsobnjz"
+
+[functions.vicehub-api]
+verify_jwt = false
