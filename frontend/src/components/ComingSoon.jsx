@@ -29,10 +29,10 @@ export const ComingSoon = () => {
         <Reveal>
           <Overline>The Roadmap of Features</Overline>
           <h2 className="mt-4 font-heading text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-tprimary max-w-2xl">
-            Two tools are live. More is on the way.
+            The core experience is live. More is on the way.
           </h2>
           <p className="mt-4 max-w-xl text-base text-tsec md:text-lg">
-            Open the live experiences now, then follow the roadmap as ViceHub expands.
+            Use the companion and official map now, then follow the roadmap as verified data and player tools expand.
           </p>
         </Reveal>
 
@@ -75,7 +75,7 @@ export const ComingSoon = () => {
               onClick={openWaitlist}
               className="rounded-full bg-sunset px-7 py-3.5 text-sm font-semibold text-vice-bg hover:bg-coral transition-colors"
             >
-              Get Upcoming Feature Updates
+              Follow Product Updates
             </button>
           </div>
         </Reveal>

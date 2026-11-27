@@ -12,6 +12,7 @@ const fmtDate = (iso) =>
   new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 
 const SITE_URL = "https://www.vicehub.live";
+const LAUNCH_DATE = Date.parse("2026-11-19T00:00:00Z");
 
 const extractSources = (markdown = "") => {
   const seen = new Set();
@@ -44,6 +45,7 @@ export default function BlogPost() {
   const coverPath = post?.cover_path ? imageUrl(post.cover_path) : "/vicehub.png";
   const cover = coverPath?.startsWith("http") ? coverPath : `${SITE_URL}${coverPath}`;
   const sources = useMemo(() => extractSources(post?.content), [post?.content]);
+  const isPreLaunch = post ? Date.parse(post.created_at) < LAUNCH_DATE : false;
 
   useSeo(
     post
@@ -141,6 +143,20 @@ export default function BlogPost() {
             </span>
           </div>
 
+          {isPreLaunch && (
+            <aside className="mt-8 border-y border-amber-300/25 bg-amber-300/[0.06] px-5 py-4" aria-label="Pre-launch archive notice">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-200">Pre-launch archive</p>
+              <p className="mt-2 text-sm leading-6 text-tsec">
+                This article was published before GTA VI launched and may contain predictions or details that are no
+                longer current. Use the launch desk, official Leonida map, and linked Rockstar sources for verified
+                post-launch information.
+              </p>
+              <Link to="/blog" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-sunset hover:text-coral">
+                View the launch desk <ArrowLeft className="h-3.5 w-3.5 rotate-180" />
+              </Link>
+            </aside>
+          )}
+
           {post.cover_path && (
             <img
               src={imageUrl(post.cover_path)}
@@ -178,7 +194,7 @@ export default function BlogPost() {
 
           <div className="mt-16 rounded-2xl border border-white/10 bg-vice-card p-8 text-center">
             <h3 className="font-heading text-2xl font-medium text-tprimary">Explore Leonida while you read.</h3>
-            <p className="mt-2 text-tsec">Open the live map, or join the waitlist for everything ViceHub is building next.</p>
+            <p className="mt-2 text-tsec">Open Rockstar's official Leonida map in the ViceHub atlas, or follow the next verified updates.</p>
             <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
               <Link
                 to="/map"
@@ -191,7 +207,7 @@ export default function BlogPost() {
                 to="/#waitlist"
                 className="inline-flex items-center justify-center rounded-full border border-white/10 px-7 py-3 text-sm font-semibold text-tprimary transition-colors hover:border-sunset/40"
               >
-                Join the Waitlist
+                Get ViceHub Updates
               </Link>
             </div>
           </div>

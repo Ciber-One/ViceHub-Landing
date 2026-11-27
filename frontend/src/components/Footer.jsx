@@ -59,8 +59,6 @@ export const Footer = () => {
         className="absolute inset-x-0 top-0 h-px"
         style={{ background: "linear-gradient(90deg, transparent, rgba(255,123,84,0.5), transparent)" }}
       />
-      <div className="absolute right-0 top-[-35%] h-[280px] w-[280px] rounded-full bg-sunset/10 blur-[120px] sm:right-[-20%] sm:top-[-45%] sm:h-[420px] sm:w-[520px]" />
-
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8 py-16">
         <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr]">
           <div className="max-w-md">
@@ -68,7 +66,7 @@ export const Footer = () => {
               <Logo className="h-20" />
             </Link>
             <p className="mt-5 text-sm leading-7 text-tsec/70">
-              An independent fan-made companion concept. Not affiliated with or endorsed by Rockstar Games.
+              An independent fan-made GTA VI companion. Not affiliated with or endorsed by Rockstar Games.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link
@@ -76,7 +74,7 @@ export const Footer = () => {
                 data-testid="footer-waitlist"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-sunset px-5 py-2.5 text-sm font-semibold text-vice-bg transition-colors hover:bg-coral"
               >
-                Join Waitlist <ArrowUpRight className="h-4 w-4" />
+                Get Updates <ArrowUpRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/contact"
@@ -147,7 +145,7 @@ export const Footer = () => {
                 {socialNotice}
               </div>
               <p className="mt-4 text-xs leading-6 text-tsec/45">
-                Follow launch updates, article drops, and early-access announcements.
+                Follow verified coverage, article drops, and ViceHub product updates.
               </p>
             </div>
           </div>
@@ -155,7 +153,7 @@ export const Footer = () => {
 
         <div className="mt-14 flex flex-col gap-3 border-t border-white/5 pt-6 text-xs text-tsec/45 sm:flex-row sm:items-center sm:justify-between">
           <span>&copy; {year} ViceHub. All rights reserved.</span>
-          <span>AI Companion and Interactive Map are live. More features are in development.</span>
+          <span>GTA VI is out. AI Companion, official-map atlas, and Journal are live.</span>
         </div>
       </div>
     </footer>

@@ -12,7 +12,6 @@ export const WhyLoveIt = () => {
           backgroundSize: "cover",
         }}
       />
-      <div className="pointer-events-none absolute right-[-12%] top-1/3 -z-10 h-[420px] w-[560px] rounded-full bg-vicepink/10 blur-[130px]" />
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <Reveal>
           <Overline>Why You'll Love It</Overline>

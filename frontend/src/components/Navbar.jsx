@@ -82,7 +82,7 @@ export const Navbar = () => {
               onClick={openWaitlist}
               className="rounded-full bg-sunset px-5 py-2 text-sm font-semibold text-vice-bg hover:bg-coral transition-colors duration-300"
             >
-              Join Waitlist
+              Get Updates
             </button>
           </div>
 
@@ -140,7 +140,7 @@ export const Navbar = () => {
                 }}
                 className="mt-3 rounded-full bg-sunset px-5 py-4 text-base font-semibold text-vice-bg transition-colors hover:bg-coral"
               >
-                Join Waitlist
+                Get Updates
               </button>
             </div>
           </div>

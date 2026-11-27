@@ -6,42 +6,42 @@ import { streamCompanion } from "@/lib/api";
 
 const sessionId = `vh-${Math.random().toString(36).slice(2, 10)}`;
 
-const conceptReplies = [
+const fallbackReplies = [
   {
-    match: ["where", "go", "next", "explore"],
-    text: "Once GTA 6 launches, I will help you choose your next move based on your current goals, nearby opportunities, and the kind of session you want to play. Think of it as a calm route planner for a very loud city.",
+    match: ["platform", "available", "release", "today"],
+    text: "Grand Theft Auto VI released worldwide on November 19, 2026 for PlayStation 5 and Xbox Series X|S. I can help with official launch information, but I will label anything that is not confirmed by Rockstar.",
   },
   {
-    match: ["money", "earn", "cash", "faster"],
-    text: "ViceHub will turn money-making into a clear plan instead of guesswork. You will be able to compare routes, activities, and priorities so every session feels more intentional.",
+    match: ["jason", "lucia", "character"],
+    text: "Jason Duval and Lucia Caminos are GTA VI's central pair. Rockstar describes them as being pulled into a criminal conspiracy across Leonida after an easy score goes wrong. I will keep the story spoiler-free unless you clearly ask otherwise.",
   },
   {
-    match: ["vehicle", "car", "ride", "playstyle"],
-    text: "The Vehicle Explorer will help you find rides that match how you play, whether you care about speed, handling, style, or getting across the city cleanly. It is built to feel like a premium garage, not a spreadsheet.",
+    match: ["region", "leonida", "map", "place"],
+    text: "Rockstar's official showcase regions are Vice City, Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia, and Mount Kalaga National Park. Open the ViceHub map to inspect the official launch-day atlas.",
   },
   {
-    match: ["mission", "objective", "complete"],
-    text: "When missions are live, ViceHub will keep your objectives, context, and next steps organized without spoiling the fun. You get momentum, not noise.",
+    match: ["spoiler", "checklist", "start"],
+    text: "For a spoiler-free start: finish the install, check your display and audio settings, avoid public story feeds, and use the official map only when you want orientation. Tell me your platform and I can tailor the checklist.",
   },
 ];
 
 const companionHighlights = [
-  { icon: Zap, label: "Fast route ideas", meta: "Session-aware" },
-  { icon: ShieldCheck, label: "Fallback-safe replies", meta: "Stable preview" },
-  { icon: Sparkles, label: "Launch-ready tone", meta: "Vice City style" },
+  { icon: Zap, label: "Fast answers", meta: "Launch-day ready" },
+  { icon: ShieldCheck, label: "Spoiler-aware", meta: "Opt-in story detail" },
+  { icon: Sparkles, label: "Source-conscious", meta: "Facts before rumors" },
 ];
 
 const companionContext = [
   { icon: MapPinned, label: "Area", value: "Vice City" },
-  { icon: Route, label: "Plan", value: "Explore first" },
-  { icon: BrainCircuit, label: "Mode", value: "Calm guidance" },
+  { icon: Route, label: "Atlas", value: "Official map" },
+  { icon: BrainCircuit, label: "Mode", value: "Spoiler-free" },
 ];
 
 const fallbackReply = (question) => {
   const q = question.toLowerCase();
   return (
-    conceptReplies.find((reply) => reply.match.some((word) => q.includes(word)))?.text ||
-    "ViceHub will turn that kind of question into a clear, stylish game plan once GTA 6 is live. For now, this preview shows the tone: quick answers, less searching, and more time in the city."
+    fallbackReplies.find((reply) => reply.match.some((word) => q.includes(word)))?.text ||
+    "The live companion is temporarily unavailable. I can still help with verified launch information, but I will not invent mission, vehicle, price, or location details. Try asking about platforms, official regions, Jason and Lucia, or a spoiler-free launch checklist."
   );
 };
 
@@ -65,7 +65,7 @@ export const AICompanion = () => {
   const [messages, setMessages] = useState([
     {
       role: "ai",
-      text: "Hey - I'm your live ViceHub companion. Ask me anything about planning your GTA 6 journey and I'll help you turn it into a clear next step.",
+      text: "Welcome to launch day. Ask me about GTA VI platforms, official Leonida regions, characters, media, or a spoiler-free way to begin. I will separate confirmed information from player discoveries.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -110,12 +110,12 @@ export const AICompanion = () => {
 
   const statusLabel = busy
     ? replyMode === "preview"
-      ? "Preview fallback"
+      ? "Local fallback"
       : "Thinking"
     : replyMode === "live"
       ? "Live response ready"
       : replyMode === "preview"
-        ? "Preview fallback ready"
+        ? "Local fallback ready"
         : "Ready";
 
   return (
@@ -129,17 +129,15 @@ export const AICompanion = () => {
         }}
       />
       <div className="pointer-events-none absolute inset-0 -z-10 sm:hidden" style={{ background: "linear-gradient(180deg, #09050C 0%, rgba(9,5,12,0.62) 34%, #09050C 100%)" }} />
-      <div className="pointer-events-none absolute left-1/2 top-20 -z-10 h-[360px] w-[360px] -translate-x-1/2 rounded-full bg-sunset/10 blur-[120px] lg:left-[70%] lg:h-[520px] lg:w-[520px]" />
-      <div className="pointer-events-none absolute bottom-10 left-[8%] -z-10 h-[320px] w-[420px] rounded-full bg-ocean/10 blur-[120px]" />
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12 lg:px-8">
         <Reveal>
           <Overline>AI Companion - Live</Overline>
           <h2 className="mt-4 font-heading text-3xl font-medium tracking-tight text-tprimary md:text-4xl lg:text-5xl">
-            A companion that actually gets your game.
+            Verified help without spoiling the story.
           </h2>
           <p className="mt-4 max-w-md text-base text-tsec md:text-lg">
-            Ask a question and get a live response. ViceHub turns scattered ideas into calm,
-            useful guidance you can start exploring right now.
+            Ask about official launch facts, Leonida, characters, or your first session. ViceHub defaults to
+            spoiler-free answers and calls out uncertainty instead of presenting guesses as facts.
           </p>
 
           <div className="mt-7 grid max-w-lg gap-3 sm:grid-cols-3">

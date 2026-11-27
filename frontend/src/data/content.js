@@ -1,7 +1,18 @@
-export const LAUNCH_DATE = "2026-11-19T00:00:00Z";
+export const LAUNCH_DATE = "2026-11-19";
 export const LOGO_URL = "/vicehub.png";
 export const LOGO_LIGHT_URL = "/vicehub-logo-light.png";
 export const LOGO_MARK_URL = "/vicehub-mark-light.png";
+
+export const OFFICIAL_LINKS = {
+  game: "https://www.rockstargames.com/VI",
+  launch:
+    "https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available",
+  media: "https://www.rockstargames.com/VI/media",
+  screenshots: "https://www.rockstargames.com/VI/media/screenshots",
+  leonida: "https://www.rockstargames.com/VI/only-in-leonida",
+  music:
+    "https://www.rockstargames.com/newswire/article/o3982oa93a23k4/the-music-of-grand-theft-auto-vi-in-game-radio-stations",
+};
 
 export const MEDIA = {
   viceMap:
@@ -53,7 +64,7 @@ export const PRODUCT_CARDS = [
     tag: "Ask anything",
     desc: "A conversational guide that understands how you play.",
     preview:
-      "Chat with an assistant that adapts to your playstyle - get personalized suggestions, route ideas, and answers in seconds. A living guide, always one tap away.",
+      "Ask about official launch information, Leonida, characters, platforms, or your next session. The companion keeps verified facts separate from community discoveries.",
   },
   {
     id: "interactive-map",
@@ -61,7 +72,7 @@ export const PRODUCT_CARDS = [
     tag: "Explore",
     desc: "Every corner of the city, beautifully layered.",
     preview:
-      "Pan, zoom and filter a gorgeous living map. Bookmark spots, plan routes, and uncover hidden corners with category overlays designed for clarity.",
+      "Pan, zoom, search, and inspect Rockstar's official Leonida map through a fast tiled viewer with launch-day place markers and source notes.",
   },
   {
     id: "mission-guide",
@@ -114,10 +125,28 @@ export const PRODUCT_CARDS = [
 ];
 
 export const SUGGESTED_QUESTIONS = [
-  "Where should I go next?",
-  "How do I earn money faster?",
-  "Which vehicle suits my playstyle?",
-  "How can I complete this mission?",
+  "Where is GTA VI available today?",
+  "Who are Jason and Lucia?",
+  "Which Leonida regions are official?",
+  "Give me a spoiler-free launch checklist",
+];
+
+export const LAUNCH_FACTS = [
+  { value: "Out now", label: "Worldwide launch", detail: "November 19, 2026" },
+  { value: "PS5 + Xbox", label: "Launch platforms", detail: "Series X|S" },
+  { value: "Up to 212 GB", label: "Install space", detail: "Varies by device" },
+  { value: "30 FPS", label: "Performance target", detail: "Both launch platforms" },
+  { value: "138", label: "Official screenshots", detail: "Rockstar media library" },
+  { value: "34 tracks", label: "Official album", detail: "Release: Nov 19, 12 a.m. ET" },
+];
+
+export const OFFICIAL_REGIONS = [
+  "Vice City",
+  "Leonida Keys",
+  "Grassrivers",
+  "Port Gellhorn",
+  "Ambrosia",
+  "Mount Kalaga National Park",
 ];
 
 export const WHY_CARDS = [
@@ -148,19 +177,19 @@ export const COMING_SOON = [
 ];
 
 export const TIMELINE = [
-  { label: "Today", note: "ViceHub in development", state: "done" },
-  { label: "Join Waitlist", note: "Reserve your early access", state: "active" },
-  { label: "GTA 6 Launch", note: "November 19, 2026", state: "upcoming" },
-  { label: "Full ViceHub Launch", note: "Expanded platform arrives", state: "upcoming" },
-  { label: "Community Features", note: "Play together", state: "upcoming" },
-  { label: "Mobile App", note: "ViceHub everywhere", state: "upcoming" },
+  { label: "ViceHub Preview", note: "Landing, journal, and product vision established", state: "done" },
+  { label: "AI Companion Live", note: "Spoiler-aware launch guidance powered by Groq", state: "done" },
+  { label: "GTA VI Launch", note: "Worldwide release - November 19, 2026", state: "done" },
+  { label: "Official Leonida Atlas", note: "Rockstar's launch map rebuilt as a fast tiled viewer", state: "active" },
+  { label: "Verified Discovery Layer", note: "Locations and activities added as they are confirmed", state: "upcoming" },
+  { label: "Progress Tools", note: "Personal tracking, collections, and saved places", state: "upcoming" },
 ];
 
 export const FAQS = [
-  { q: "Will ViceHub be free?", a: "ViceHub will offer a generous free experience, with optional premium features for power players. No surprises." },
-  { q: "When will it launch?", a: "ViceHub launches alongside GTA 6 on November 19, 2026. Waitlist members get access first." },
-  { q: "Do I need an account?", a: "You can explore plenty without one. An account simply lets you sync progress and personalize your companion." },
-  { q: "Will there be a mobile app?", a: "Yes. A dedicated mobile app is on the roadmap so ViceHub travels with you everywhere." },
-  { q: "Can I use it on desktop and mobile?", a: "Absolutely. ViceHub is designed mobile-first and scales beautifully to desktop, with cloud sync across devices." },
-  { q: "How will updates work?", a: "ViceHub updates continuously and quietly. New features and content arrive automatically - no manual installs." },
+  { q: "Is GTA VI available now?", a: "Yes. Rockstar released Grand Theft Auto VI worldwide on November 19, 2026 for PlayStation 5 and Xbox Series X|S." },
+  { q: "Which ViceHub tools are live?", a: "The AI Companion, official-map atlas, and ViceHub Journal are available now. Progress tracking and account-based tools remain on the roadmap." },
+  { q: "Is the interactive map official?", a: "The base map is Rockstar's official printable Leonida map. ViceHub's controls, search, markers, and editorial notes are independent fan-made layers." },
+  { q: "Will the AI spoil the story?", a: "The companion defaults to spoiler-free answers. Ask explicitly before it discusses story details, and it will separate official information from community findings." },
+  { q: "Do I need an account?", a: "No. The live AI, map, and journal can be used without an account. Accounts and synced progress are planned features." },
+  { q: "Is ViceHub affiliated with Rockstar Games?", a: "No. ViceHub is an independent fan-made companion and is not affiliated with, sponsored by, or endorsed by Rockstar Games or Take-Two Interactive." },
 ];

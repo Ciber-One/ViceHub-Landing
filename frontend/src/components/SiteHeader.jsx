@@ -24,7 +24,7 @@ export const SiteHeader = () => {
             onClick={() => navigate("/#waitlist")}
             className="rounded-full bg-sunset px-4 py-2 text-xs font-semibold text-vice-bg transition-colors hover:bg-coral sm:px-5 sm:text-sm"
           >
-            Join Waitlist
+            Get Updates
           </button>
         </nav>
       </div>

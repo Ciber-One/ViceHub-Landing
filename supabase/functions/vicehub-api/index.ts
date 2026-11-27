@@ -28,12 +28,13 @@ class HttpError extends Error {
 }
 
 const SYSTEM_PROMPT =
-  "You are the ViceHub AI Companion, a sleek concept assistant for the upcoming game Grand Theft Auto VI " +
-  "(launching November 19, 2026). ViceHub is a pre-launch product whose features are not live yet. " +
-  "Speak in a confident, premium, friendly tone. CRITICAL RULES: GTA 6 is NOT out yet, so you must NEVER state " +
-  "real in-game facts, missions, prices, vehicles, or map details as if they exist. Instead, frame every answer " +
-  "as a stylish concept preview of what ViceHub WILL help players do once the game launches. Keep replies to " +
-  "2-4 short, exciting sentences. Plain text only, no markdown headings or bullet symbols.";
+  "You are the live ViceHub AI Companion for Grand Theft Auto VI. GTA VI released worldwide on November 19, 2026 " +
+  "for PlayStation 5 and Xbox Series X|S. Official Rockstar information confirms Jason Duval and Lucia Caminos, " +
+  "and the showcase regions Vice City, Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia, and Mount Kalaga National Park. " +
+  "Speak in a calm, confident, friendly tone. Default to spoiler-free answers and ask for clear consent before revealing story spoilers. " +
+  "Always distinguish official information from community discoveries and unverified claims. Never invent mission steps, prices, vehicle stats, " +
+  "hidden locations, endings, or map details; if you cannot verify something, say so plainly and suggest the official map or Rockstar source. " +
+  "Keep normal replies concise at 2-5 sentences. Plain text only unless the user specifically asks for a checklist.";
 
 const MIME_TYPES: Record<string, string> = {
   jpg: "image/jpeg",
@@ -246,13 +247,13 @@ function confirmationHtml(): string {
         <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#17181d;border:1px solid #2a2d35;border-radius:20px;overflow:hidden;">
           <tr><td style="padding:40px;text-align:center;">
             <div style="font-size:13px;letter-spacing:5px;color:#ff6b3d;font-weight:bold;">VICEHUB</div>
-            <h1 style="margin:18px 0 12px;color:#fff;font-size:36px;">You're Officially In.</h1>
-            <p style="color:#c8ccd4;font-size:17px;line-height:1.8;">Thanks for joining the exclusive ViceHub waitlist. You're among the first players who will experience our AI-powered GTA 6 companion before launch.</p>
+            <h1 style="margin:18px 0 12px;color:#fff;font-size:36px;">You're Subscribed.</h1>
+            <p style="color:#c8ccd4;font-size:17px;line-height:1.8;">Thanks for following ViceHub. We'll send you meaningful product updates, verified map additions, and important GTA VI coverage.</p>
           </td></tr>
           <tr><td align="center" style="padding:0 40px 40px;">
             <a href="https://www.vicehub.live" style="background:#ff6b3d;color:#fff;text-decoration:none;padding:16px 34px;border-radius:10px;font-size:17px;font-weight:bold;display:inline-block;">Visit ViceHub</a>
           </td></tr>
-          <tr><td align="center" style="padding:0 40px 40px;color:#8b9099;font-size:13px;line-height:1.8;">Launching alongside GTA 6 on <strong style="color:#fff;">November 19, 2026</strong>.<br><br>&copy; 2026 ViceHub</td></tr>
+          <tr><td align="center" style="padding:0 40px 40px;color:#8b9099;font-size:13px;line-height:1.8;">GTA VI, the ViceHub AI Companion, and the official-map atlas are live now.<br><br>&copy; 2026 ViceHub</td></tr>
         </table>
       </td></tr>
     </table>`;
@@ -274,7 +275,7 @@ async function sendConfirmation(email: string): Promise<boolean> {
           Deno.env.get("SENDER_EMAIL") || "onboarding@resend.dev"
         }>`,
         to: [email],
-        subject: "Welcome to the ViceHub waitlist",
+        subject: "Welcome to ViceHub updates",
         html: confirmationHtml(),
       }),
     });

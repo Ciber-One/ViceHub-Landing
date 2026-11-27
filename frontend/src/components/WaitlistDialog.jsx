@@ -10,9 +10,9 @@ export const WaitlistDialog = () => {
       <DialogContent data-testid="waitlist-dialog" className="bg-vice-card border-white/10 text-tprimary max-w-md">
         <DialogHeader>
           <div className="mb-2"><Logo className="h-14" /></div>
-          <DialogTitle className="font-heading text-2xl font-medium">Join the Waitlist</DialogTitle>
+          <DialogTitle className="font-heading text-2xl font-medium">Get ViceHub Updates</DialogTitle>
           <DialogDescription className="text-tsec leading-relaxed pt-1">
-            Be among the first to experience ViceHub when GTA 6 launches on November 19, 2026.
+            Follow verified map additions, new product tools, and important GTA VI coverage after launch.
           </DialogDescription>
         </DialogHeader>
         <div className="pt-2">

@@ -15,11 +15,13 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#0A0A0A" />
-        <meta name="description" content="ViceHub — your AI-powered companion for GTA 6. Explore, track, discover and plan your game. Join the waitlist before launch on November 19, 2026." />
+        <meta name="description" content="ViceHub is a live GTA VI companion with a spoiler-aware AI, Rockstar's official Leonida map, verified launch information, and an independent journal." />
         <meta property="og:site_name" content="ViceHub" />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="ViceHub — The Ultimate GTA 6 Companion" />
-        <meta property="og:description" content="One intelligent platform to explore, track, discover and experience GTA 6. Join the waitlist." />
+        <meta property="og:title" content="ViceHub — Live GTA VI AI Companion and Leonida Map" />
+        <meta property="og:description" content="Explore the official Leonida map, ask a spoiler-aware AI companion, and follow verified GTA VI launch coverage." />
+        <meta property="og:url" content="https://www.vicehub.live/" />
+        <link rel="canonical" href="https://www.vicehub.live/" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta property="og:image" content="%PUBLIC_URL%/vicehub.png" />
         <meta name="twitter:image" content="%PUBLIC_URL%/vicehub.png" />
@@ -41,7 +43,28 @@
         work correctly both with client-side routing and a non-root public URL.
         Learn how to configure a non-root public URL by running `npm run build`.
         -->
-        <title>ViceHub — The Ultimate GTA 6 Companion</title>
+        <title>ViceHub — Live GTA VI AI Companion and Leonida Map</title>
+        <script id="ld-json-home" type="application/ld+json">
+          {
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "Organization",
+                "@id": "https://www.vicehub.live/#organization",
+                "name": "ViceHub",
+                "url": "https://www.vicehub.live/",
+                "logo": "https://www.vicehub.live/vicehub.png"
+              },
+              {
+                "@type": "WebSite",
+                "@id": "https://www.vicehub.live/#website",
+                "name": "ViceHub",
+                "url": "https://www.vicehub.live/",
+                "publisher": { "@id": "https://www.vicehub.live/#organization" }
+              }
+            ]
+          }
+        </script>
         <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
         
     </head>

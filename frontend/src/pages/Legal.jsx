@@ -9,18 +9,18 @@ const PAGE_COPY = {
     eyebrow: "Privacy",
     title: "Privacy Policy",
     description:
-      "How ViceHub handles waitlist emails, admin content, and product communication while the companion is in pre-launch.",
-    updated: "July 6, 2026",
+      "How ViceHub handles update subscriptions, admin content, analytics, and product communication.",
+    updated: "November 19, 2026",
     sections: [
       {
         title: "Information We Collect",
         body:
-          "ViceHub collects the email address you submit to join the waitlist, along with basic technical metadata used to operate, secure, and improve the site.",
+          "ViceHub collects the email address you submit for product updates, along with basic technical metadata used to operate, secure, and improve the site.",
       },
       {
         title: "How We Use It",
         body:
-          "We use your email to confirm your waitlist signup, send early-access or launch updates, and understand interest in ViceHub features. We do not sell your personal information.",
+          "We use your email to confirm your subscription, send product or editorial updates, and understand interest in ViceHub features. We do not sell your personal information.",
       },
       {
         title: "Service Providers",
@@ -30,7 +30,7 @@ const PAGE_COPY = {
       {
         title: "Your Choices",
         body:
-          "You can unsubscribe from launch emails at any time. For privacy or deletion requests, contact us and include the email address used for signup.",
+          "You can unsubscribe from ViceHub emails at any time. For privacy or deletion requests, contact us and include the email address used for signup.",
       },
     ],
   },
@@ -38,8 +38,8 @@ const PAGE_COPY = {
     eyebrow: "Terms",
     title: "Terms & Conditions",
     description:
-      "The terms for using ViceHub as an independent fan-made GTA 6 companion concept and pre-launch website.",
-    updated: "July 6, 2026",
+      "The terms for using ViceHub as an independent fan-made GTA VI companion, map viewer, and editorial website.",
+    updated: "November 19, 2026",
     sections: [
       {
         title: "Independent Fan Concept",
@@ -47,9 +47,9 @@ const PAGE_COPY = {
           "ViceHub is an independent fan-made companion concept. It is not affiliated with, endorsed by, sponsored by, or connected to Rockstar Games or Take-Two Interactive.",
       },
       {
-        title: "Pre-Launch Information",
+        title: "Information and Community Discoveries",
         body:
-          "Feature previews are concepts and may change before launch. ViceHub does not claim access to unreleased GTA 6 game data, missions, prices, vehicles, or private information.",
+          "ViceHub distinguishes official Rockstar information from independent commentary and community discoveries. Content can change as the game and available information evolve, and users should verify important details with official sources.",
       },
       {
         title: "Acceptable Use",
@@ -59,7 +59,7 @@ const PAGE_COPY = {
       {
         title: "No Warranty",
         body:
-          "ViceHub is provided as-is during pre-launch. We aim for reliability and polish, but availability, content, and features can change as the product develops.",
+          "ViceHub is provided as-is. We aim for reliability and accuracy, but availability, content, third-party assets, and features can change as the product develops.",
       },
     ],
   },

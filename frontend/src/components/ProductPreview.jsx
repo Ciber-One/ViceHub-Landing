@@ -48,7 +48,7 @@ export const ProductPreview = () => {
     setActive(card);
   };
 
-  const cardStatus = (id) => (id === "ai-companion" || id === "interactive-map" || id === "news-hub" ? "Live" : "Coming Soon");
+  const cardStatus = (id) => (id === "ai-companion" || id === "interactive-map" || id === "news-hub" ? "Live" : "Roadmap");
 
   return (
     <section id="features" className="relative overflow-hidden py-24 md:py-32">
@@ -60,7 +60,6 @@ export const ProductPreview = () => {
           backgroundSize: "cover",
         }}
       />
-      <div className="pointer-events-none absolute right-[12%] top-24 -z-10 h-[360px] w-[360px] rounded-full bg-ocean/10 blur-[100px]" />
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <Reveal>
           <Overline>The Platform</Overline>
@@ -68,7 +67,7 @@ export const ProductPreview = () => {
             Start with what is live today.
           </h2>
           <p className="mt-4 max-w-xl text-base md:text-lg text-tsec">
-            Ask the AI companion, explore the interactive map, or preview the next tools joining ViceHub.
+            Use the spoiler-aware companion, explore Rockstar's official launch map, or read verified coverage in the Journal.
           </p>
         </Reveal>
 
@@ -133,7 +132,7 @@ export const ProductPreview = () => {
               </button>
             </div>
             <button data-testid="after-preview-join-waitlist-btn" onClick={openWaitlist} className="text-xs font-semibold text-tsec/65 transition-colors hover:text-sunset">
-              Join the waitlist for upcoming features
+              Get updates on upcoming features
             </button>
           </div>
         </Reveal>
@@ -157,9 +156,9 @@ export const ProductPreview = () => {
                 <div className="flex items-center justify-between gap-4 text-xs text-tsec/60">
                   <span className="inline-flex items-center gap-2">
                     <span className="h-2 w-2 rounded-full bg-sunset" />
-                    Concept preview
+                    Product roadmap
                   </span>
-                  <span className="rounded-full border border-white/10 px-2.5 py-0.5">Coming Soon</span>
+                  <span className="rounded-full border border-white/10 px-2.5 py-0.5">In development</span>
                 </div>
                 <motion.div
                   initial={{ width: 0 }}
@@ -174,7 +173,7 @@ export const ProductPreview = () => {
                     </span>
                   ))}
                 </div>
-                <p className="mt-3 text-xs text-tsec/50">Final experience becomes available after launch.</p>
+                <p className="mt-3 text-xs text-tsec/50">This feature will open when its data and experience are ready.</p>
               </div>
               <button
                 data-testid="dialog-join-waitlist-btn"
@@ -184,7 +183,7 @@ export const ProductPreview = () => {
                 }}
                 className="w-full rounded-full bg-sunset px-6 py-3 text-sm font-semibold text-vice-bg shadow-[0_18px_44px_-24px_rgba(255,107,74,0.9)] transition-colors hover:bg-coral"
               >
-                Get it first - Join the Waitlist
+                Get Product Updates
               </button>
             </>
           )}

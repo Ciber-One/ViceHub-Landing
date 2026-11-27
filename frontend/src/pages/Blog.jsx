@@ -1,17 +1,20 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Clock, Loader2, Rss, Search } from "lucide-react";
+import { ArrowRight, Bot, Clock, ExternalLink, Loader2, MapPinned, Rss, Search } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Footer } from "@/components/Footer";
 import { blogApi, imageUrl, API } from "@/lib/blogApi";
 import { useSeo } from "@/hooks/useSeo";
+import { OFFICIAL_LINKS } from "@/data/content";
 
 const fmtDate = (iso) =>
   new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
 
 const slugId = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const SITE_URL = "https://www.vicehub.live";
+const LAUNCH_DATE = Date.parse("2026-11-19T00:00:00Z");
+const isPreLaunchPost = (post) => Date.parse(post.created_at) < LAUNCH_DATE;
 
 export default function Blog() {
   const [posts, setPosts] = useState(null);
@@ -76,16 +79,14 @@ export default function Blog() {
       <SiteHeader />
 
       <main className="relative max-w-6xl mx-auto px-6 pt-16 pb-24">
-        <div className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[300px] w-[320px] -translate-x-1/2 rounded-full bg-sunset/10 blur-[120px] sm:h-[360px] sm:w-[720px]" />
-
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-medium tracking-tighter text-tprimary">
-              Field notes for the road to Vice City.
+              Field notes from inside Leonida.
             </h1>
             <p className="mt-5 max-w-xl text-base md:text-lg leading-8 text-tsec">
-              A quieter, sharper journal for GTA 6 launch prep: release updates, map thinking, companion concepts, and
-              the product decisions behind ViceHub.
+              Verified GTA VI launch coverage, official-map analysis, spoiler-aware guides, and the product decisions
+              behind ViceHub.
             </p>
           </div>
           <a
@@ -98,6 +99,53 @@ export default function Blog() {
             <Rss className="h-4 w-4" /> RSS Feed
           </a>
         </div>
+
+        <section className="mt-12 border-y border-white/10 py-8 md:py-10" aria-labelledby="launch-desk-title">
+          <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div className="max-w-3xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sunset">Launch desk · Verified Nov 19, 2026</p>
+              <h2 id="launch-desk-title" className="mt-3 font-heading text-2xl font-medium text-tprimary md:text-3xl">
+                GTA VI is available worldwide today.
+              </h2>
+              <p className="mt-3 text-sm leading-7 text-tsec md:text-base">
+                Rockstar has launched Grand Theft Auto VI on PlayStation 5 and Xbox Series X|S. ViceHub now centers
+                its coverage on Rockstar's official Leonida map, spoiler-aware AI help, and clearly sourced updates.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                <a
+                  href={OFFICIAL_LINKS.launch}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sunset transition-colors hover:text-coral"
+                >
+                  Rockstar launch announcement <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href={OFFICIAL_LINKS.game}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sunset transition-colors hover:text-coral"
+                >
+                  Official GTA VI site <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+              <Link
+                to="/map"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-sunset px-6 py-3 text-sm font-semibold text-vice-bg transition-colors hover:bg-coral"
+              >
+                <MapPinned className="h-4 w-4" /> Open Official Map
+              </Link>
+              <Link
+                to="/#ai-companion"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-tprimary transition-colors hover:border-sunset/50"
+              >
+                <Bot className="h-4 w-4" /> Ask the Companion
+              </Link>
+            </div>
+          </div>
+        </section>
 
         <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
           <div className="relative sm:w-72">
@@ -163,6 +211,11 @@ export default function Blog() {
                           {featured.category}
                         </span>
                       )}
+                      {isPreLaunchPost(featured) && (
+                        <span className="rounded-full border border-white/15 px-3 py-1 uppercase tracking-wide text-tsec">
+                          Pre-launch archive
+                        </span>
+                      )}
                       <span>{fmtDate(featured.created_at)}</span>
                       <span className="flex items-center gap-1">
                         <Clock className="h-3 w-3" /> {featured.reading_time} min read
@@ -174,7 +227,7 @@ export default function Blog() {
                     <p className="mt-4 text-base leading-8 text-tsec">{featured.excerpt}</p>
                   </div>
                   <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-sunset">
-                    Read featured note <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    Read journal note <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>
               </Link>
@@ -208,6 +261,11 @@ export default function Blog() {
                         {p.category && (
                           <span className="absolute top-3 left-3 rounded-full bg-vice-bg/80 backdrop-blur-sm border border-white/10 px-2.5 py-1 text-[10px] uppercase tracking-wide text-sunset">
                             {p.category}
+                          </span>
+                        )}
+                        {isPreLaunchPost(p) && (
+                          <span className="absolute right-3 top-3 rounded-full border border-white/10 bg-vice-bg/85 px-2.5 py-1 text-[10px] uppercase tracking-wide text-tsec backdrop-blur-sm">
+                            Archive
                           </span>
                         )}
                       </div>

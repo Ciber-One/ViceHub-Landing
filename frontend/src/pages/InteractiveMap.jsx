@@ -4,6 +4,7 @@ import {
   ChevronLeft,
   BookOpen,
   Crosshair,
+  ExternalLink,
   Filter,
   LocateFixed,
   MapPin,
@@ -13,42 +14,41 @@ import {
   PanelRightClose,
   PanelRightOpen,
   Plus,
-  Route,
   Search,
-  Sparkles,
   X,
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
+import { useSeo } from "@/hooks/useSeo";
 import {
   MAP_CATEGORIES,
-  MAP_DISTRICTS,
-  MAP_MICRO_POIS,
+  MAP_HEIGHT,
   MAP_PLACES,
-  MAP_ROUTES,
-  MAP_SIZE,
+  MAP_SOURCE_URL,
+  MAP_WIDTH,
   TILE_SIZE,
 } from "@/data/mapData";
 
 const MIN_ZOOM = 0.04;
-const MAX_ZOOM = 1.1;
-const TILE_VERSION = "20260715-2";
+const MAX_ZOOM = 1.65;
+const TILE_VERSION = "20261119-1";
+const SITE_URL = "https://www.vicehub.live";
 const LEVELS = {
-  0: { size: 1536, cols: 3 },
-  1: { size: 3072, cols: 6 },
-  2: { size: 6144, cols: 12 },
+  0: { width: 768, height: 1024, cols: 2, rows: 2 },
+  1: { width: 1536, height: 2048, cols: 3, rows: 4 },
+  2: { width: 3072, height: 4096, cols: 6, rows: 8 },
 };
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
 const chooseLevel = (zoom) => {
-  if (zoom < 0.2) return 0;
-  if (zoom < 0.52) return 1;
+  if (zoom < 0.34) return 0;
+  if (zoom < 0.74) return 1;
   return 2;
 };
 
 const getMinZoom = (viewport) => {
   if (!viewport.width || !viewport.height) return MIN_ZOOM;
-  return Math.max(MIN_ZOOM, Math.min(viewport.width / MAP_SIZE, viewport.height / MAP_SIZE) * 0.94);
+  return Math.max(MIN_ZOOM, Math.min(viewport.width / MAP_WIDTH, viewport.height / MAP_HEIGHT) * 0.94);
 };
 
 const getInitialView = (viewport) => {
@@ -57,11 +57,11 @@ const getInitialView = (viewport) => {
 };
 
 const categoryColor = {
-  district: "bg-vicepink text-white shadow-[0_0_20px_rgba(246,107,180,0.45)]",
+  city: "bg-vicepink text-white shadow-[0_0_20px_rgba(246,107,180,0.45)]",
+  region: "bg-coral text-vice-bg shadow-[0_0_20px_rgba(255,176,103,0.4)]",
+  nature: "bg-emerald-400 text-vice-bg shadow-[0_0_20px_rgba(52,211,153,0.38)]",
   transport: "bg-ocean text-vice-bg shadow-[0_0_20px_rgba(86,210,255,0.42)]",
-  service: "bg-gold text-vice-bg shadow-[0_0_20px_rgba(212,175,82,0.38)]",
-  activity: "bg-sunset text-vice-bg shadow-[0_0_20px_rgba(255,123,84,0.4)]",
-  hidden: "bg-[#a78bfa] text-vice-bg shadow-[0_0_20px_rgba(167,139,250,0.36)]",
+  coast: "bg-sunset text-vice-bg shadow-[0_0_20px_rgba(255,123,84,0.4)]",
 };
 
 function clampView(next, viewport) {
@@ -69,16 +69,16 @@ function clampView(next, viewport) {
   const zoom = clamp(next.zoom, getMinZoom(viewport), MAX_ZOOM);
   const visibleW = viewport.width / zoom;
   const visibleH = viewport.height / zoom;
-  const clampAxis = (value, visibleSize) => (
-    visibleSize >= MAP_SIZE
-      ? (MAP_SIZE - visibleSize) / 2
-      : clamp(value, 0, MAP_SIZE - visibleSize)
+  const clampAxis = (value, visibleSize, axisSize) => (
+    visibleSize >= axisSize
+      ? (axisSize - visibleSize) / 2
+      : clamp(value, 0, axisSize - visibleSize)
   );
   return {
     ...next,
     zoom,
-    x: clampAxis(next.x, visibleW),
-    y: clampAxis(next.y, visibleH),
+    x: clampAxis(next.x, visibleW, MAP_WIDTH),
+    y: clampAxis(next.y, visibleH, MAP_HEIGHT),
   };
 }
 
@@ -104,16 +104,16 @@ function useVisibleTiles(view, viewport) {
   return useMemo(() => {
     const level = chooseLevel(view.zoom);
     const levelInfo = LEVELS[level];
-    const logicalTile = TILE_SIZE * (MAP_SIZE / levelInfo.size);
+    const logicalTile = TILE_SIZE * (MAP_WIDTH / levelInfo.width);
     const pad = logicalTile * 1.25;
     const minX = Math.max(0, view.x - pad);
     const minY = Math.max(0, view.y - pad);
-    const maxX = Math.min(MAP_SIZE, view.x + viewport.width / view.zoom + pad);
-    const maxY = Math.min(MAP_SIZE, view.y + viewport.height / view.zoom + pad);
+    const maxX = Math.min(MAP_WIDTH, view.x + viewport.width / view.zoom + pad);
+    const maxY = Math.min(MAP_HEIGHT, view.y + viewport.height / view.zoom + pad);
     const startX = clamp(Math.floor(minX / logicalTile), 0, levelInfo.cols - 1);
     const endX = clamp(Math.floor(maxX / logicalTile), 0, levelInfo.cols - 1);
-    const startY = clamp(Math.floor(minY / logicalTile), 0, levelInfo.cols - 1);
-    const endY = clamp(Math.floor(maxY / logicalTile), 0, levelInfo.cols - 1);
+    const startY = clamp(Math.floor(minY / logicalTile), 0, levelInfo.rows - 1);
+    const endY = clamp(Math.floor(maxY / logicalTile), 0, levelInfo.rows - 1);
     const tiles = [];
 
     for (let y = startY; y <= endY; y += 1) {
@@ -133,6 +133,38 @@ function useVisibleTiles(view, viewport) {
 }
 
 export default function InteractiveMap() {
+  useSeo({
+    title: "Official GTA VI Leonida Map Explorer | ViceHub",
+    description:
+      "Explore Rockstar's official GTA VI Leonida map with fast zoom, verified place markers, map-grid references, and spoiler-aware regional details.",
+    url: `${SITE_URL}/map`,
+    image: `${SITE_URL}/leonida-map-official.webp`,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          name: "ViceHub Leonida Map Explorer",
+          applicationCategory: "GameApplication",
+          operatingSystem: "Any",
+          url: `${SITE_URL}/map`,
+          image: `${SITE_URL}/leonida-map-official.webp`,
+          description:
+            "An interactive explorer for Rockstar Games' official Grand Theft Auto VI Leonida map.",
+          isBasedOn: MAP_SOURCE_URL,
+          publisher: { "@type": "Organization", name: "ViceHub", url: SITE_URL },
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "ViceHub", item: `${SITE_URL}/` },
+            { "@type": "ListItem", position: 2, name: "Leonida Map", item: `${SITE_URL}/map` },
+          ],
+        },
+      ],
+    },
+  });
+
   const viewportRef = useRef(null);
   const mapLayerRef = useRef(null);
   const dragRef = useRef(null);
@@ -146,7 +178,6 @@ export default function InteractiveMap() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState("vice-city");
-  const [routePreview, setRoutePreview] = useState(true);
   const [leftPanelOpen, setLeftPanelOpen] = useState(() => typeof window === "undefined" || window.innerWidth >= 768);
   const [rightPanelOpen, setRightPanelOpen] = useState(() => typeof window === "undefined" || window.innerWidth >= 768);
   const [isDragging, setIsDragging] = useState(false);
@@ -270,8 +301,8 @@ export default function InteractiveMap() {
   };
 
   const transformStyle = {
-    width: MAP_SIZE,
-    height: MAP_SIZE,
+    width: MAP_WIDTH,
+    height: MAP_HEIGHT,
     transform: `translate(${-view.x * view.zoom}px, ${-view.y * view.zoom}px) scale(${view.zoom})`,
   };
 
@@ -303,43 +334,6 @@ export default function InteractiveMap() {
               />
             ))}
 
-            <svg className="absolute inset-0 h-full w-full overflow-visible" viewBox={`0 0 ${MAP_SIZE} ${MAP_SIZE}`}>
-              {MAP_DISTRICTS.map((district) => (
-                <polygon
-                  key={district.id}
-                  points={district.points}
-                  fill={district.color}
-                  opacity="0.035"
-                  stroke={district.color}
-                  strokeDasharray="28 22"
-                  strokeLinejoin="round"
-                  strokeWidth="8"
-                />
-              ))}
-              {routePreview && MAP_ROUTES.map((route, index) => (
-                <path
-                  key={route}
-                  d={route}
-                  fill="none"
-                  stroke={index === 0 ? "#ff7b54" : "#f46bb4"}
-                  strokeDasharray={index === 0 ? "30 20" : "12 24"}
-                  strokeLinecap="round"
-                  strokeWidth={index === 0 ? 12 : 7}
-                  opacity={index === 0 ? 0.58 : 0.3}
-                />
-              ))}
-            </svg>
-
-            {view.zoom >= 0.4 && MAP_MICRO_POIS.map((poi) => (
-              <div
-                key={poi.name}
-                className="absolute -translate-x-1/2 -translate-y-1/2"
-                style={{ left: poi.x, top: poi.y }}
-              >
-                <span className={`block h-8 w-8 rounded-full border-[5px] border-[#09050C]/70 ${categoryColor[poi.category] || categoryColor.district}`} />
-              </div>
-            ))}
-
             {filteredPlaces.map((place) => {
               const active = selected?.id === place.id;
               return (
@@ -359,7 +353,7 @@ export default function InteractiveMap() {
                     focusPlace(place);
                   }}
                 >
-                  <span className={`h-8 w-8 rounded-full ${categoryColor[place.category] || categoryColor.district}`} />
+                  <MapPin className={`h-8 w-8 rounded-full p-1.5 ${categoryColor[place.category] || categoryColor.city}`} />
                 </button>
               );
             })}
@@ -398,19 +392,17 @@ export default function InteractiveMap() {
                 Journal
               </Link>
               <span className="rounded-full border border-sunset/25 bg-sunset/[0.12] px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-sunset">
-                Live Interactive Map
+                Official Leonida Atlas
               </span>
-              <button
-                type="button"
-                data-testid="map-route-toggle"
-                onClick={() => setRoutePreview((value) => !value)}
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
-                  routePreview ? "border-sunset/40 bg-sunset/[0.16] text-sunset" : "border-white/10 text-tsec hover:text-tprimary"
-                }`}
+              <a
+                href={MAP_SOURCE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm font-semibold text-tsec transition-colors hover:border-sunset/40 hover:text-tprimary"
               >
-                <Route className="h-4 w-4" />
-                Roads
-              </button>
+                Rockstar source
+                <ExternalLink className="h-4 w-4" />
+              </a>
             </div>
           </div>
         </header>
@@ -422,7 +414,7 @@ export default function InteractiveMap() {
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-sunset">
                   <Filter className="h-3.5 w-3.5" />
-                  Leonida Index
+                  Official Map Index
                 </div>
                 <button
                   type="button"
@@ -435,7 +427,7 @@ export default function InteractiveMap() {
                 </button>
               </div>
               <p className="mt-2 text-xs leading-5 text-tsec/70">
-                Districts, routes, services, and discovery points rendered as live map layers.
+                Search confirmed places printed on Rockstar's launch-day map of Leonida.
               </p>
               <label className="mt-4 flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-tsec">
                 <Search className="h-4 w-4 text-tsec/60" />
@@ -485,7 +477,7 @@ export default function InteractiveMap() {
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span className="font-heading text-base font-medium text-tprimary">{place.name}</span>
-                    <span className={`h-2.5 w-2.5 rounded-full ${categoryColor[place.category] || categoryColor.district}`} />
+                    <span className={`h-2.5 w-2.5 rounded-full ${categoryColor[place.category] || categoryColor.city}`} />
                   </div>
                   <p className="mt-1 text-xs text-tsec/70">{place.type}</p>
                 </button>
@@ -518,7 +510,7 @@ export default function InteractiveMap() {
                 <p className="mt-1 text-sm text-tsec">{selected?.type}</p>
               </div>
               <div className="flex items-center gap-2">
-                <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${categoryColor[selected?.category] || categoryColor.district}`}>
+                <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg ${categoryColor[selected?.category] || categoryColor.city}`}>
                   <MapPin className="h-5 w-5" />
                 </span>
                 <button
@@ -532,37 +524,38 @@ export default function InteractiveMap() {
                 </button>
               </div>
             </div>
+            {selected?.image && (
+              <img
+                src={selected.image}
+                alt={`${selected.name} official GTA VI screenshot`}
+                className="mt-5 aspect-[16/9] w-full rounded-lg border border-white/10 object-cover"
+              />
+            )}
             <p className="mt-5 text-sm leading-7 text-tsec">{selected?.detail}</p>
-            <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.035] p-4">
+            <div className="mt-5 rounded-lg border border-white/10 bg-white/[0.035] p-4">
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div>
                   <p className="uppercase tracking-[0.18em] text-tsec/45">Map Grid</p>
-                  <p className="mt-1 font-semibold text-tprimary">
-                    {Math.round(selected?.x / 64)}.{Math.round(selected?.y / 64)}
-                  </p>
+                  <p className="mt-1 font-semibold text-tprimary">{selected?.grid}</p>
                 </div>
                 <div>
-                  <p className="uppercase tracking-[0.18em] text-tsec/45">Layer</p>
-                  <p className="mt-1 font-semibold text-tprimary">{selected?.category}</p>
+                  <p className="uppercase tracking-[0.18em] text-tsec/45">Data status</p>
+                  <p className="mt-1 font-semibold text-tprimary">Verified</p>
                 </div>
               </div>
             </div>
-            <div className="mt-5 grid grid-cols-3 gap-2">
-              {["Route", "Nearby", "Save"].map((item) => (
-                <span key={item} className="rounded-xl border border-white/10 bg-white/[0.035] px-3 py-3 text-center text-xs font-semibold text-tsec">
-                  {item}
-                </span>
-              ))}
-            </div>
-            <div className="mt-5 rounded-2xl border border-sunset/20 bg-sunset/[0.08] p-4">
-              <div className="flex items-center gap-2 text-sm font-semibold text-sunset">
-                <Sparkles className="h-4 w-4" />
-                AI route hint
-              </div>
-              <p className="mt-2 text-xs leading-6 text-tsec/80">
-                Start from {selected?.name}, then follow highlighted arterial roads toward Vice City for a balanced exploration pass.
-              </p>
-            </div>
+            <a
+              href={MAP_SOURCE_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-sunset transition-colors hover:text-coral"
+            >
+              View Rockstar's official media page
+              <ExternalLink className="h-4 w-4" />
+            </a>
+            <p className="mt-4 border-t border-white/10 pt-4 text-[11px] leading-5 text-tsec/50">
+              Map artwork is an official Rockstar Games launch download. ViceHub adds independent navigation controls and editorial labels.
+            </p>
           </div>
         </section>
         ) : (
@@ -580,7 +573,7 @@ export default function InteractiveMap() {
           </button>
         )}
 
-        <div className="pointer-events-auto absolute bottom-6 right-4 z-50 flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#09050C] shadow-[0_20px_70px_rgba(0,0,0,0.5)] md:right-6">
+        <div className="pointer-events-auto absolute right-4 top-40 z-50 flex flex-col overflow-hidden rounded-xl border border-white/10 bg-[#09050C] shadow-[0_20px_70px_rgba(0,0,0,0.5)] md:bottom-6 md:right-6 md:top-auto">
           <button type="button" data-testid="map-zoom-in" onClick={() => zoomAt(1.22)} className="p-3 text-tsec transition-colors hover:bg-white/[0.06] hover:text-tprimary">
             <Plus className="h-5 w-5" />
           </button>

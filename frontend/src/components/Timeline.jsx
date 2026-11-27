@@ -14,12 +14,11 @@ export const Timeline = () => {
           backgroundSize: "cover",
         }}
       />
-      <div className="pointer-events-none absolute left-1/2 top-24 -z-10 h-[420px] w-[680px] -translate-x-1/2 rounded-full bg-sunset/10 blur-[130px]" />
       <div className="max-w-4xl mx-auto px-6 lg:px-8">
         <Reveal className="text-center">
           <Overline>The Journey</Overline>
           <h2 className="mt-4 font-heading text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-tprimary">
-            From today to launch and beyond.
+            From launch day to a complete companion.
           </h2>
         </Reveal>
 

@@ -20,7 +20,7 @@ export const WaitlistForm = ({ source = "landing", testid = "waitlist" }) => {
     try {
       const res = await joinWaitlist(email, source);
       setState("done");
-      setMessage(res.already_joined ? "You're already on the list — see you at launch." : "You're in. Check your inbox for confirmation.");
+      setMessage(res.already_joined ? "You're already subscribed to ViceHub updates." : "You're subscribed. Check your inbox for confirmation.");
     } catch {
       setState("error");
       setMessage("Something went wrong. Please try again.");
@@ -59,7 +59,7 @@ export const WaitlistForm = ({ source = "landing", testid = "waitlist" }) => {
           className="group inline-flex items-center justify-center gap-2 rounded-full bg-sunset px-7 py-3.5 text-sm font-semibold text-vice-bg hover:bg-coral transition-colors disabled:opacity-60"
         >
           {state === "loading" ? <Loader2 className="h-4 w-4 animate-spin" /> : (
-            <>Join the Waitlist <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></>
+            <>Get ViceHub Updates <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></>
           )}
         </button>
       </div>
